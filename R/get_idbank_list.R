@@ -129,27 +129,28 @@ get_idbank_list = function(
   if(update == FALSE){
     idbank_list = read_dataset_metadata(dataset = dataset,
                                         dataset_metadata_file_cache = dataset_metadata_file_cache)
-    if(all(class(idbank_list) != "data.frame")){
-      if(idbank_list == TRUE){
-        # auto = TRUE
-        update = TRUE
-      }
-    }else{
-      col_to_keep = names(idbank_list)[!names(idbank_list) %in% c(paste0("dim", 1:50))]
-      idbank_list = idbank_list[,col_to_keep]
-      idbank_list = tibble::as_tibble(idbank_list)
 
+    if (is.data.frame(idbank_list)) {
+
+      col_to_keep <- names(idbank_list)[
+        !names(idbank_list) %in% paste0("dim", 1:50)
+      ]
+
+      idbank_list <- idbank_list[, col_to_keep, drop = FALSE]
+      idbank_list = tibble::as_tibble(idbank_list)
       # drop series if dataset is not available in the list
       idbank_list = dplyr::filter(.data = idbank_list, .data$nomflow %in% dataset_list)
-
-      # drop series if not in internal list
-      # idbank_internal = suppressMessages(search_insee())
-      # idbank_list = dplyr::filter(.data = idbank_list, .data$idbank %in% idbank_internal$id)
-
       # sort by alphebetical order
       idbank_list = dplyr::arrange(.data = idbank_list, .data$nomflow)
       return(idbank_list)
+
+    } else if (isTRUE(idbank_list)) {
+
+      # auto = TRUE
+      update <- TRUE
+
     }
+
   }
 
     if(!file.exists(metadata_file_cache)){
@@ -173,7 +174,7 @@ get_idbank_list = function(
       idbank_list = try(download_idbank_list(), silent = TRUE)
 
       if("try-error" %in% class(idbank_list)){
-        
+
         if(!is.null(dataset)){
           idbank_list = clean_table(
             dplyr::filter(.data = idbank_list_internal, .data$nomflow %in% dataset)
@@ -186,12 +187,12 @@ get_idbank_list = function(
         msg2 = "\nPackage's internal data has been used instead"
         msg3 = "\nPlease contact the package maintainer if this error persists"
         warning(sprintf("%s %s %s", msg1, msg2, msg3))
-        
+
         msg = "\nIf a work computer is used, a proxy server may prevent this package from accessing the internet"
         msg = paste0(msg, "\nIn this case, please ask your IT support team to provide you with the proxy server settings")
         msg = paste0(msg, "\nThen, have a look at the following tutorial to use these settings:\n")
         msg = paste0(msg, "https://cran.r-project.org/web/packages/insee/vignettes/insee.html")
-        
+
         message(crayon::style(msg, "red"))
 
         idbank_list = tibble::as_tibble(idbank_list)
