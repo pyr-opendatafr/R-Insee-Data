@@ -50,7 +50,7 @@
 
     <span class="caret"></span>
   </a>
-  <ul class="dropdown-menu" role="menu">
+  <ul class="dropdown-menu">
 <li>
       <a href="../articles/v2_gdp-vignettes.html">GDP growth rate</a>
     </li>
@@ -125,7 +125,7 @@
 <span><span class="va">data</span> <span class="op">=</span> </span>
 <span>  <span class="fu"><a href="../reference/get_insee_idbank.html">get_insee_idbank</a></span><span class="op">(</span><span class="va">idbank_selected</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> </span>
 <span>  <span class="fu"><a href="../reference/split_title.html">split_title</a></span><span class="op">(</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> </span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>period <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/case_when.html" class="external-link">case_when</a></span><span class="op">(</span><span class="va">DATE</span> <span class="op">&lt;</span> <span class="st">"1975-01-01"</span> <span class="op">~</span> <span class="st">"1948 - 1974"</span>,</span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>period <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/case-and-replace-when.html" class="external-link">case_when</a></span><span class="op">(</span><span class="va">DATE</span> <span class="op">&lt;</span> <span class="st">"1975-01-01"</span> <span class="op">~</span> <span class="st">"1948 - 1974"</span>,</span>
 <span>                            <span class="va">DATE</span> <span class="op">&gt;=</span> <span class="st">"1975-01-01"</span> <span class="op">&amp;</span> <span class="va">DATE</span> <span class="op">&lt;</span> <span class="st">"2000-01-01"</span> <span class="op">~</span> <span class="st">"1975 - 1999"</span>,</span>
 <span>                            <span class="va">DATE</span> <span class="op">&gt;=</span> <span class="st">"2000-01-01"</span> <span class="op">~</span> <span class="st">"2000 - today"</span></span>
 <span>                            <span class="op">)</span><span class="op">)</span></span>
@@ -163,7 +163,7 @@
 
 <div class="pkgdown">
   <p></p>
-<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.1.0.</p>
+<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
       </footer>

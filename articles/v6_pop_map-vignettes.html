@@ -50,7 +50,7 @@
 
     <span class="caret"></span>
   </a>
-  <ul class="dropdown-menu" role="menu">
+  <ul class="dropdown-menu">
 <li>
       <a href="../articles/v2_gdp-vignettes.html">GDP growth rate</a>
     </li>
@@ -177,7 +177,7 @@
 <span>  <span class="va">FranceMap_tidy</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span><span class="va">dptm_df</span>, by <span class="op">=</span> <span class="st">"id"</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>pop_density <span class="op">=</span> <span class="va">pop</span><span class="op">/</span><span class="va">area</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> </span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>density_range <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/case_when.html" class="external-link">case_when</a></span><span class="op">(</span><span class="va">pop_density</span> <span class="op">&lt;</span> <span class="fl">40</span> <span class="op">~</span> <span class="st">"&lt; 40"</span>,</span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>density_range <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/case-and-replace-when.html" class="external-link">case_when</a></span><span class="op">(</span><span class="va">pop_density</span> <span class="op">&lt;</span> <span class="fl">40</span> <span class="op">~</span> <span class="st">"&lt; 40"</span>,</span>
 <span>                                   <span class="va">pop_density</span> <span class="op">&gt;=</span> <span class="fl">40</span> <span class="op">&amp;</span> <span class="va">pop_density</span> <span class="op">&lt;</span> <span class="fl">50</span> <span class="op">~</span> <span class="st">"[40, 50]"</span>,</span>
 <span>                                   <span class="va">pop_density</span> <span class="op">&gt;=</span> <span class="fl">50</span> <span class="op">&amp;</span> <span class="va">pop_density</span> <span class="op">&lt;</span> <span class="fl">70</span> <span class="op">~</span> <span class="st">"[50, 70]"</span>,</span>
 <span>                                   <span class="va">pop_density</span> <span class="op">&gt;=</span> <span class="fl">70</span> <span class="op">&amp;</span> <span class="va">pop_density</span> <span class="op">&lt;</span> <span class="fl">100</span> <span class="op">~</span> <span class="st">"[70, 100]"</span>,</span>
@@ -227,7 +227,7 @@
 
 <div class="pkgdown">
   <p></p>
-<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.1.0.</p>
+<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
       </footer>
